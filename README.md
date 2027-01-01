@@ -38,8 +38,8 @@ Across frames and reloads, each face is identified by a lightweight geometric si
 ## Run locally
 
 ```bash
-bun install
-bun run dev
+npm install
+npm run dev
 ```
 
 Open the URL it prints. You'll need to grant camera permission.
@@ -49,10 +49,10 @@ Open the URL it prints. You'll need to grant camera permission.
 It's a static site, served from Cloudflare Workers at [eye-roller.yufeng.place](https://eye-roller.yufeng.place). The Worker name and domain are set in `cloudflare.config.ts`.
 
 ```bash
-bunx cf auth login   # first time only
-bun run deploy
+npx cf auth login   # first time only
+npm run deploy
 ```
 
-To host it somewhere else, change the name and domain there, or run `bun run build` and serve `.cloudflare/output/v1/workers/default/assets` from any static host.
+To host it somewhere else, change the name and domain there, or run `npm run build` and serve `.cloudflare/output/v1/workers/default/assets` from any static host.
 
 The page has to be served over HTTPS (or `localhost`) for `getUserMedia` to work.
