@@ -46,10 +46,13 @@ Open the URL it prints. You'll need to grant camera permission.
 
 ## Deploy
 
-It's a static site, so `bun run build` gives you a `dist/` folder you can drop on any static host.
+It's a static site, served from Cloudflare Workers at [eye-roller.yufeng.place](https://eye-roller.yufeng.place). The Worker name and domain are set in `cloudflare.config.ts`.
 
 ```bash
-bun run build
+bunx cf auth login   # first time only
+bun run deploy
 ```
+
+To host it somewhere else, change the name and domain there, or run `bun run build` and serve `.cloudflare/output/v1/workers/default/assets` from any static host.
 
 The page has to be served over HTTPS (or `localhost`) for `getUserMedia` to work.

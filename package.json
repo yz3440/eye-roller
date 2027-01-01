@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.34",
@@ -15,6 +16,8 @@
     "tweakpane": "^4.0.5"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "1.4.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.7"
   }
